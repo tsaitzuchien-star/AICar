@@ -85,7 +85,7 @@ is_running = <span class="k">False</span>
         <span class="c"># 讀取【超音波】數據 (提醒：若數值卡死不動，請將 P13 與 P14 的線對調)</span>
         dist_ultra = maqueenPlusV2.read_ultrasonic(DigitalPin.P13, DigitalPin.P14)
 
-        <span class="c"># 【神級優化】將雷達與超音波合併成一行發送，絕對不會超過 19 字元極限！</span>
+        <span class="c"># 雷達和超音波的數字放在同一行傳，比較不會塞車（一行不能超過 19 個字）</span>
         msg = <span class="s">&quot;R&quot;</span> + str(index + 1) + <span class="s">&quot;:&quot;</span> + str(dist_radar) + <span class="s">&quot; U:&quot;</span> + str(dist_ultra)
         radio.send_string(msg)
         basic.pause(500)
@@ -159,7 +159,7 @@ is_running = <span class="k">False</span>  <span class="c"># 【新增】號碼�
         <span class="c"># 讀取【超音波】數據</span>
         dist_ultra = maqueenPlusV2.read_ultrasonic(DigitalPin.P13, DigitalPin.P14)
 
-        <span class="c"># 【神級優化】將雷達與超音波合併成一行發送，減少塞車且字數安全！</span>
+        <span class="c"># 雷達和超音波的數字放在同一行傳，比較不會塞車</span>
         msg = <span class="s">&quot;R&quot;</span> + str(index + 1) + <span class="s">&quot;:&quot;</span> + str(dist_radar) + <span class="s">&quot; U:&quot;</span> + str(dist_ultra)
         radio.send_string(msg)
         basic.pause(500)
@@ -230,7 +230,7 @@ is_running = <span class="k">False</span>  <span class="c"># 【新增】號碼�
         <span class="c"># 讀取光學雷達數據並換算為公分</span>
         dist_L3 = matrixLidarDistance.matrix_point_output(matrixLidarDistance.Addr.ADDR4, 3, 3) / 10
 
-        <span class="c"># 【神級優化】精簡字串，絕對安全不超過 19 字元</span>
+        <span class="c"># 把字縮短，一行不要超過 19 個字</span>
         <span class="c"># 顯示格式會像是 &quot;R1:164.5&quot;</span>
         msg = <span class="s">&quot;R&quot;</span> + str(index + 1) + <span class="s">&quot;:&quot;</span> + str(dist_L3)
         radio.send_string(msg)
@@ -343,7 +343,7 @@ is_running = <span class="k">False</span>
             basic.show_icon(IconNames.NO)
             <span class="k">break</span> <span class="c"># 跳出監控，等待下一次測試</span>
 
-        basic.pause(10) <span class="c"># 每 10 毫秒極速監測一次</span>
+        basic.pause(10) <span class="c"># 每 0.01 秒看一次距離</span>
 
     basic.pause(2000)
     basic.show_icon(IconNames.YES)
@@ -405,7 +405,7 @@ is_running = <span class="k">False</span>   <span class="c"># 號碼牌機制</s
     <span class="k">global</span> is_running
     radio.send_string(<span class="s">&quot;Action: DODGE!&quot;</span>)
 
-    <span class="c"># === 【關鍵新增】：根據目前速度，自動切換對應的時間參數 ===</span>
+    <span class="c"># === 根據現在的速度，換成對應的時間設定 ===</span>
     <span class="c"># 先設定預設變數</span>
     back_t = 200      <span class="c"># 1. 稍微後退的時間</span>
     turn_out_t = 200  <span class="c"># 2. 向右轉向閃避的時間</span>
@@ -515,13 +515,13 @@ maqueenPlusV2.i2c_init()
 matrixLidarDistance.initialize(matrixLidarDistance.Addr.ADDR4, matrixLidarDistance.Matrix.MAT)
 radio.set_group(99)
 basic.show_icon(IconNames.HAPPY)</pre></details></div><div class="prog" id="exp5b"><h3>實驗五-B：24 宮格</h3><div class="meta">正式版 1.0・MakeCode Python　<a href="exp5b.html">看實驗 →</a></div><p>網格記憶加上找真正步數，自己在 24 宮格裡找路。</p><ul><li>bad_x、bad_y 是黑名單；visited 記住每格走過幾次</li><li>get_true_distance()：從下一格一圈一圈往外找，算出繞過路障真正要走幾步</li><li>分數 = 走過次數 × 20 + 真正步數，選最低分的方向</li></ul>
-<details><summary>打開完整程式（262 行）</summary><pre class="code"><span class="c"># --- 實驗五-B：終極 AI 全域導航 (V15 BFS／波前法版) ---</span>
+<details><summary>打開完整程式（262 行）</summary><pre class="code"><span class="c"># --- 實驗五-B：在 24 格地圖上自己找路（第 15 版） ---</span>
 
 current_speed = 80
 time_one_grid = 960
 time_turn_90 = 1050
 
-<span class="c"># 🌟 BFS／波前法 終極大腦設定</span>
+<span class="c"># 找路設定</span>
 start_x = 0; start_y = 0     <span class="c"># 起點 (0,0)</span>
 target_x = 3; target_y = 4   <span class="c"># 終點 (3,4)</span>
 final_facing = 0
@@ -548,7 +548,7 @@ command_inbox = <span class="s">&quot;&quot;</span>
             <span class="k">return</span> <span class="k">False</span>
     <span class="k">return</span> <span class="k">True</span>
 
-<span class="c"># 🧠 升級核心：真實路徑長度運算 (BFS／波前法尋路大腦)</span>
+<span class="c"># 算出每一格到終點還要走幾步（從終點一圈一圈往外數，叫做波前法）</span>
 <span class="k">def</span> get_true_distance(sx, sy, tx, ty):
     q_x = [sx]
     q_y = [sy]
@@ -636,7 +636,7 @@ command_inbox = <span class="s">&quot;&quot;</span>
     current_x = start_x; current_y = start_y
     current_dir = 0; total_grids = 0
 
-    <span class="c"># 🗺️ 載入高精地圖：把預知施工座標放入大腦黑名單</span>
+    <span class="c"># 先把已經知道在施工的格子記下來，不要走</span>
     bad_x = [-99]
     bad_y = [-99]
     <span class="k">for</span> i <span class="k">in</span> range(len(static_bad_x)):
@@ -676,7 +676,7 @@ command_inbox = <span class="s">&quot;&quot;</span>
 
             v_count = visited[nx + ny * 4]
 
-            <span class="c"># 🌟 核心升級：使用 get_true_distance 取代直線距離</span>
+            <span class="c"># 用 get_true_distance 算真正要走幾步，不用直線距離</span>
             true_dist = get_true_distance(nx, ny, target_x, target_y)
             score = (v_count * 20) + true_dist
 
@@ -777,7 +777,7 @@ matrixLidarDistance.initialize(matrixLidarDistance.Addr.ADDR4, matrixLidarDistan
 radio.set_group(99)
 radio.set_transmit_power(7)
 basic.show_icon(IconNames.HAPPY)</pre></details></div><div class="prog" id="exp6"><h3>實驗六：三顆雷達和停看聽</h3><div class="meta">正式版 1.0・MakeCode Python　<a href="exp6.html">看實驗 →</a></div><p>前、左、右三顆雷達，轉彎時看到行人就停下來等。</p><ul><li>三顆雷達的位址：ADDR4（前）、ADDR1（左）、ADDR2（右）</li><li>input.running_time() 碼表：只算馬達真的在轉的時間</li><li>前方 15 公分、側邊 25 公分內看到東西就停，亮紅燈；走開了亮綠燈</li></ul>
-<details><summary>打開完整程式（184 行）</summary><pre class="code"><span class="c"># --- 終極完美神級版：實驗六精準度 + 零延遲動態禮讓 + 終點歸位 ---</span>
+<details><summary>打開完整程式（184 行）</summary><pre class="code"><span class="c"># --- 實驗六（第 2 版）：一格一格走，看到行人就停下來等，最後開到終點 ---</span>
 
 current_speed = 80
 time_one_grid = 960   <span class="c"># 走一格的精準時間</span>
@@ -849,7 +849,7 @@ is_running = <span class="k">False</span>
                 start_motor(move_type)
                 is_moving = <span class="k">True</span>
                 last_t = input.running_time() <span class="c"># 重啟碼表</span>
-            basic.pause(20) <span class="c"># 讓馬達走一小段再檢查，避免大腦過熱</span>
+            basic.pause(20) <span class="c"># 讓馬達走一小段再檢查，不要讀得太快</span>
 
     <span class="c"># 動作完成，強制煞停</span>
     maqueenPlusV2.control_motor_stop(maqueenPlusV2.MyEnumMotor.ALL_MOTOR)
@@ -884,7 +884,7 @@ is_running = <span class="k">False</span>
     <span class="k">elif</span> diff == 2: turn_right_90(); turn_right_90()
     <span class="k">elif</span> diff == 3: turn_left_90()
 
-<span class="c"># --- 🧠 網格巡航大腦 ---</span>
+<span class="c"># --- 一格一格開到終點 ---</span>
 <span class="k">def</span> run_navigation():
     <span class="k">global</span> current_x, current_y, current_dir
     current_x = start_x; current_y = start_y; current_dir = 0
@@ -907,11 +907,11 @@ is_running = <span class="k">False</span>
     <span class="c"># 🌟 抵達終點後，強制轉向面朝北 (0)</span>
     face_direction(0)
 
-    <span class="c"># 任務完美結束</span>
+    <span class="c"># 開到終點了</span>
     radio.send_string(<span class="s">&quot;Mission Clear!&quot;</span>)
     basic.show_icon(IconNames.HEART)
 
-<span class="c"># --- 📡 萬能戰情室遙控接收區 ---</span>
+<span class="c"># --- 收遙控器的指令 ---</span>
 <span class="k">def</span> on_received_string(receivedString):
     <span class="k">global</span> command_inbox, is_running
     <span class="k">if</span> is_running: <span class="k">return</span>
@@ -950,14 +950,14 @@ input.on_button_pressed(Button.B, on_button_pressed_b)
 basic.forever(on_forever)
 
 <span class="c"># --- 開機啟動設定 ---</span>
-<span class="c"># 【關鍵新增】喚醒麥昆小車硬體</span>
+<span class="c"># 啟動麥昆小車</span>
 maqueenPlusV2.i2c_init()
 
 matrixLidarDistance.initialize(matrixLidarDistance.Addr.ADDR4, matrixLidarDistance.Matrix.MAT)
 matrixLidarDistance.initialize(matrixLidarDistance.Addr.ADDR1, matrixLidarDistance.Matrix.MAT)
 matrixLidarDistance.initialize(matrixLidarDistance.Addr.ADDR2, matrixLidarDistance.Matrix.MAT)
 
-<span class="c"># 【關鍵新增】設定與戰情室相同的廣播頻道</span>
+<span class="c"># 和遙控器用同一個無線電頻道</span>
 radio.set_group(99)
 radio.set_transmit_power(7)
 basic.show_icon(IconNames.YES)</pre></details></div>
