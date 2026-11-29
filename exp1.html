@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>實驗一 夜盲症測試｜零死角全生命守護</title>
-<meta name="description" content="實驗一：在正常燈光、手電筒強光、關燈全黑三種情況下，光學雷達量距離準不準。">
+<meta name="description" content="實驗一：在正常燈光、LED 手電筒照射、關燈全黑三種情況下，光學雷達量距離準不準。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
@@ -44,16 +44,16 @@ td.na { color: var(--ink-2); font-weight: 400; }
   <div class="wrap">
     <div class="crumbs"><a href="experiments.html">全部實驗</a> ／ 實驗一</div>
     <div class="eyebrow">實驗一・夜盲症測試（5/14 完成）</div>
-    <h1>黑夜和強光，會不會讓雷達看錯距離？</h1>
-    <p class="lead">石虎晚上才出來，山路上又常有對面來車的大燈。我們想知道光學雷達在全黑和強光下，還量得準不準。</p>
-    <div class="kpis"><div class="kpi"><b>3 種光線</b><span>正常燈光、手電筒強光、關燈全黑</span></div><div class="kpi"><b>75 次</b><span>5 個距離 × 5 次 × 3 種光線</span></div><div class="kpi"><b>4.1 cm</b><span>平均最多只差這麼多</span></div></div>
+    <h1>黑夜和 LED 手電筒的光，會不會讓雷達看錯距離？</h1>
+    <p class="lead">石虎晚上才出來，山路上又常有對面來車的車燈。我們想知道光學雷達在全黑和 LED 手電筒照著的時候，還量得準不準。</p>
+    <div class="kpis"><div class="kpi"><b>3 種光線</b><span>正常燈光、LED 手電筒、關燈全黑</span></div><div class="kpi"><b>75 次</b><span>5 個距離 × 5 次 × 3 種光線</span></div><div class="kpi"><b>4.1 cm</b><span>平均最多只差這麼多</span></div></div>
     
   </div>
 </header><div class="wrap"><nav class="toc" aria-label="本頁目錄"><a href="#how">怎麼做</a><a href="#result">結果</a><a href="#reflect">我們的心得</a><a href="#fix">失敗與修正</a><a href="#teacher">老師問我們</a><a href="#code">程式</a><a href="#raw">原始數據</a></nav></div><section id="how">
   <div class="wrap">
     <div class="eyebrow">怎麼做</div>
     <h2>我們的做法</h2>
-    <div class="cols"><ol class="steps"><li>在筆直的軌道上，把模擬石虎的目標放在 30、60、90、120、150 公分。</li><li>分別在「正常日光燈」「手電筒強光」（像對面來車的大燈）「關燈全黑」三種情況下量。</li><li>每個距離量 5 次，算平均，再算平均和真正的距離差幾公分。</li><li>小車量到的數字用無線電傳到接在電腦上的 micro:bit，我們把它記下來。</li></ol><div><div class="thumbs"><button type="button" data-full="photo7.jpg" data-cap="實驗一：架好軌道和目標" aria-label="放大：實驗一：架好軌道和目標"><img src="photo7.jpg" alt="實驗一：架好軌道和目標" loading="lazy"></button><button type="button" data-full="photo8.jpg" data-cap="實驗一：測量中" aria-label="放大：實驗一：測量中"><img src="photo8.jpg" alt="實驗一：測量中" loading="lazy"></button><button type="button" data-full="photo9.jpg" data-cap="實驗一：關燈全黑測試" aria-label="放大：實驗一：關燈全黑測試"><img src="photo9.jpg" alt="實驗一：關燈全黑測試" loading="lazy"></button><button type="button" data-full="photo10.jpg" data-cap="實驗一：記錄數據" aria-label="放大：實驗一：記錄數據"><img src="photo10.jpg" alt="實驗一：記錄數據" loading="lazy"></button></div></div></div>
+    <div class="cols"><ol class="steps"><li>在筆直的軌道上，把模擬石虎的目標放在 30、60、90、120、150 公分。</li><li>分別在「正常日光燈」「LED 手電筒強光」（像對面來車的 LED 車燈）「關燈全黑」三種情況下量。</li><li>每個距離量 5 次，算平均，再算平均和真正的距離差幾公分。</li><li>小車量到的數字用無線電傳到接在電腦上的 micro:bit，我們把它記下來。</li></ol><div><div class="thumbs"><button type="button" data-full="photo7.jpg" data-cap="實驗一：架好軌道和目標" aria-label="放大：實驗一：架好軌道和目標"><img src="photo7.jpg" alt="實驗一：架好軌道和目標" loading="lazy"></button><button type="button" data-full="photo8.jpg" data-cap="實驗一：測量中" aria-label="放大：實驗一：測量中"><img src="photo8.jpg" alt="實驗一：測量中" loading="lazy"></button><button type="button" data-full="photo9.jpg" data-cap="實驗一：關燈全黑測試" aria-label="放大：實驗一：關燈全黑測試"><img src="photo9.jpg" alt="實驗一：關燈全黑測試" loading="lazy"></button><button type="button" data-full="photo10.jpg" data-cap="實驗一：記錄數據" aria-label="放大：實驗一：記錄數據"><img src="photo10.jpg" alt="實驗一：記錄數據" loading="lazy"></button></div></div></div>
   </div>
 </section><section id="result" class="alt">
   <div class="wrap">
@@ -65,7 +65,7 @@ td.na { color: var(--ink-2); font-weight: 400; }
   <div class="wrap narrow">
     <div class="eyebrow">我們的實驗後心得</div>
     
-    <div class="reflect"><p class="open">「從這次實驗的數據裡，我們發現了幾個很棒的結果：」</p><p><b>全生命守護不怕黑（克服夜盲）：</b>在「關燈全黑」的環境下，雷達依然能精準測量距離！這代表在南投沒有路燈的漆黑山路中，系統依然能準確看見目標。</p><p><b>無懼對向來車的「遠光燈」攻擊：</b>這點最讓我們驚豔！在「手電筒強光」（模擬對向來車的車頭燈直射）干擾下，測量數據依然非常穩定。這代表車頭燈的強光不會讓雷達「瞎掉」！</p><p><b>發現距離與誤差的物理極限：</b>我們觀察到，在日光燈和全黑時，當距離拉長到 150 公分，誤差值會稍微變大（大約 3~4 公分）；手電筒強光那組反而只差 0.56 公分。但在真實世界的煞車距離中，這點誤差是完全在安全範圍內的！</p></div>
+    <div class="reflect"><p class="open">「從這次實驗的數據裡，我們發現了幾個很棒的結果：」</p><p><b>全生命守護不怕黑（克服夜盲）：</b>在「關燈全黑」的環境下，雷達依然能精準測量距離！這代表在南投沒有路燈的漆黑山路中，系統依然能準確看見目標。</p><p><b>不怕 LED 手電筒的光：</b>用 LED 手電筒直接照著雷達，測量數據依然很穩定，LED 的光沒有讓雷達「瞎掉」。不過我們只測了 LED，所以只能說「不怕 LED 車燈」。傳統的鹵素燈泡車燈有很多紅外線，我們沒有測，不能說所有車燈都不怕。</p><p><b>發現距離與誤差的物理極限：</b>我們觀察到，在日光燈和全黑時，當距離拉長到 150 公分，誤差值會稍微變大（大約 3~4 公分）；手電筒強光那組反而只差 0.56 公分。但在真實世界的煞車距離中，這點誤差是完全在安全範圍內的！</p><p><b>雷達怕的不是「亮」，是「紅外線」：</b>我們的光學雷達會射出人眼看不到的 940 奈米紅外線雷射，再算光彈回來的時間。白光 LED 幾乎沒有這種紅外線，所以實驗一沒有影響；太陽光裡有很多紅外線，會蓋過雷達自己的光。<a href="exp8.html#light">實驗八</a>在大太陽下，雷達只看得到大約 50 公分，兩個實驗放在一起剛好證明這件事。</p></div>
   </div>
 </section><section id="fix" class="alt">
   <div class="wrap">
@@ -77,7 +77,7 @@ td.na { color: var(--ink-2); font-weight: 400; }
   <div class="wrap">
     <div class="eyebrow">洪老師問我們</div>
     <h2>和這個實驗有關的問題</h2>
-    <div class="grid"><div class="qa"><p class="q">為什麼你想用「光學雷達」來保護石虎？現在很多汽車不都是用「攝影鏡頭（影像辨識）」嗎？</p><p class="a">因為石虎晚上才出來，南投很多山路晚上都沒有路燈，一片黑。攝影機在全黑的時候會看不見，對面來車開遠光燈的時候又會被照到看不清楚。我們在實驗一已經試過，光學雷達是自己發光，所以不管是關燈全黑，還是用手電筒強光照它，都量得很準。所以我們覺得晚上的山路最適合用光學雷達！</p><p class="d">5/17</p></div><div class="qa"><p class="q">在寫這台車的程式時，你有遇到什麼最大的困難嗎？你是怎麼解決的？</p><p class="a">那時候我們做完了實驗一和實驗三，最大的困難是「傳回電腦的數字變成亂碼」！一開始我們讓雷達一直量、一直傳，結果兩塊 micro:bit 的資料撞在一起。後來我們在程式裡加了 basic.pause(200)，讓它每次等 0.2 秒再傳，資料就會排好隊一個一個傳，電腦收到的數字就變得很整齊了！</p><p class="d">5/17</p></div><div class="qa"><p class="q">光學雷達原理是什麼？有辦法自己做嗎？</p><p class="a">光學雷達用的是「飛行時間」（ToF）的方法。它會射出看不見的光，光碰到東西彈回來，雷達算光來回花了多少時間，就知道東西有多遠。很像蝙蝠在晚上聽回音找路，只是把「聲音」換成「看不見的光」。<br>雷達本身我們沒辦法自己做，但是我們可以自己寫程式，用一樣的原理去算距離。</p><p class="d">5/12</p></div></div><p style="margin-top:16px"><a href="qa.html">看全部 48 個問題 →</a></p>
+    <div class="grid"><div class="qa"><p class="q">為什麼你想用「光學雷達」來保護石虎？現在很多汽車不都是用「攝影鏡頭（影像辨識）」嗎？</p><p class="a">因為石虎晚上才出來，南投很多山路晚上都沒有路燈，一片黑。攝影機在全黑的時候會看不見，對面來車開遠光燈的時候又會被照到看不清楚。我們在實驗一已經試過，光學雷達是自己發光，所以不管是關燈全黑，還是用 LED 手電筒照它，都量得很準。所以我們覺得晚上的山路最適合用光學雷達！</p><p class="d">5/17</p></div><div class="qa"><p class="q">在寫這台車的程式時，你有遇到什麼最大的困難嗎？你是怎麼解決的？</p><p class="a">那時候我們做完了實驗一和實驗三，最大的困難是「傳回電腦的數字變成亂碼」！一開始我們讓雷達一直量、一直傳，結果兩塊 micro:bit 的資料撞在一起。後來我們在程式裡加了 basic.pause(200)，讓它每次等 0.2 秒再傳，資料就會排好隊一個一個傳，電腦收到的數字就變得很整齊了！</p><p class="d">5/17</p></div><div class="qa"><p class="q">光學雷達原理是什麼？有辦法自己做嗎？</p><p class="a">光學雷達用的是「飛行時間」（ToF）的方法。它會射出看不見的光，光碰到東西彈回來，雷達算光來回花了多少時間，就知道東西有多遠。很像蝙蝠在晚上聽回音找路，只是把「聲音」換成「看不見的光」。<br>雷達本身我們沒辦法自己做，但是我們可以自己寫程式，用一樣的原理去算距離。</p><p class="d">5/12</p></div></div><p style="margin-top:16px"><a href="qa.html">看全部 48 個問題 →</a></p>
   </div>
 </section><section id="code" class="alt">
   <div class="wrap">
