@@ -68,9 +68,10 @@ ol.goals .exp { display: inline-block; font-size: 12px; line-height: 1.6; backgr
 <div class="card"><span class="tag">看見</span><p>餐廳的送餐機器人遇到人會自己停下、繞路。它是怎麼「看」的？又是怎麼找到最短的路？</p></div>
 <div class="card"><span class="tag">想到</span><p>南投山路常有石虎被車撞。石虎毛色深、常在晚上出沒，車子很難看見。</p></div>
 <div class="card"><span class="tag">老師提醒</span><p>汽車轉彎時，擋風玻璃旁邊的 A 柱會擋住行人，駕駛看不到。</p></div>
+<div class="card"><span class="tag">親眼看（待測）</span><p>12/5～12/6 我們要由大人陪著，到學校附近的路口，看轉彎的車有沒有先停下來讓斑馬線上的行人。</p></div>
 <div class="card" style="border-color:var(--forest);border-width:2px"><span class="tag fix">我們的問題</span><p>車子轉彎時，A 柱擋住的行人，小車能不能用三顆光學雷達看見，並停下來讓路？</p></div>
 </div>
-<div class="reflect" style="margin-top:22px"><p>我們讀了一些文章，發現自動駕駛最重要的感測器是「光學雷達」，就決定用它來研究，再找一台可以裝雷達的「麥昆小車」來做實驗。我們用的光學雷達是 DFRobot SEN0628，它會發出看不見的紅外線雷射光，算光碰到東西再彈回來要花多少時間，就知道東西有多遠；它把前方 60 度的範圍分成 8×8 共 64 個小格子來量距離<span class="cite">（DFRobot, n.d.）</span>。</p>
+<div class="reflect" style="margin-top:22px"><p>我們讀了一些文章，發現自動駕駛最重要的感測器是「光學雷達」，就決定用它來研究，再找一台可以裝雷達的「麥昆小車」來做實驗。我們用的光學雷達是 DFRobot SEN0628，它會發出看不見的紅外線雷射光，算光碰到東西再彈回來要花多少時間，就知道東西有多遠；它把前方 60 度的範圍分成 8×8 共 64 個小格子來量距離<span class="cite">（DFRobot, n.d.）</span>。後來實驗八在大太陽下雷達變「近視」，我們覺得奇怪，就和爸爸、老師一起查它裡面感測晶片 VL53L7CX 的規格書，才知道它用的是 940 奈米的紅外線<span class="cite">（STMicroelectronics, n.d.）</span>。</p>
 <p>可是測試的時候，我們發現一個大問題：車子轉彎時，前面那顆雷達只能看前面，車子旁邊就有看不到的「視野死角」。我們住在南投，第一個想到的就是常被車撞的石虎。2022 年全台灣有 31 隻石虎被車撞死，其中南投就有 14 隻，第一次超過苗栗<span class="cite">（林健生、彭煥羣，2023）</span>。</p>
 <p>洪老師又提醒我們，真的馬路上，駕駛也常因為「A 柱」擋住而撞到行人，建議我們試試看多裝幾顆雷達。台北市警察的統計發現，行人走斑馬線被轉彎車撞的事故裡，左轉車的肇事率是右轉車的 6 倍<span class="cite">（黃麗芸，2017）</span>；美國的研究也發現，駕駛座這一邊看不到的地方越大，左轉時撞到行人的風險就高出 70%<span class="cite">（Insurance Institute for Highway Safety [IIHS], 2025）</span>。</p>
 <p>所以我們用兩個方法來解決死角：程式上，做一個會記住危險、自己繞路的「網格記憶」大腦；硬體上，在車頭裝前、左、右三顆雷達，做出 180 度的防護罩。最後再讓小車學會考駕照時的「停、看、聽」，看到行人就停下來等。</p>
@@ -158,6 +159,7 @@ ol.goals .exp { display: inline-block; font-size: 12px; line-height: 1.6; backgr
     <div class="refs">
 <p>林健生、彭煥羣（2023年1月12日）。<i>去年石虎路殺共31件 特生中心：與族群擴張有關</i>。公視新聞網。<a href="https://news.pts.org.tw/article/618618" target="_blank" rel="noopener">https://news.pts.org.tw/article/618618</a></p>
 <p>黃麗芸（2017年12月3日）。<i>北市公車撞死祖孫 警籲行人注意左轉車</i>。中央通訊社。<a href="https://www.cna.com.tw/news/asoc/201712030067.aspx" target="_blank" rel="noopener">https://www.cna.com.tw/news/asoc/201712030067.aspx</a></p>
+<p>STMicroelectronics. (n.d.). <i>VL53L7CX: Time-of-Flight 8x8 multizone ranging sensor with 90° FoV</i> [Datasheet]. Retrieved November 29, 2026, from <a href="https://www.st.com/en/imaging-and-photonics-solutions/vl53l7cx.html" target="_blank" rel="noopener">https://www.st.com/en/imaging-and-photonics-solutions/vl53l7cx.html</a></p>
 <p>DFRobot. (n.d.). <i>Gravity: RP2040 8x8 matrix LiDAR ranging sensor (SEN0628)</i>. DFRobot Wiki. Retrieved November 13, 2026, from <a href="https://wiki.dfrobot.com/sen0628/" target="_blank" rel="noopener">https://wiki.dfrobot.com/sen0628/</a></p>
 <p>Insurance Institute for Highway Safety. (2025, November 19). <i>Vehicles with big blind zones spell danger to pedestrians during left turns</i> [Press release]. <a href="https://www.iihs.org/news/detail/vehicles-with-big-blind-zones-spell-danger-to-pedestrians-during-left-turns" target="_blank" rel="noopener">https://www.iihs.org/news/detail/vehicles-with-big-blind-zones-spell-danger-to-pedestrians-during-left-turns</a></p>
     </div>

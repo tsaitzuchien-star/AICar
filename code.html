@@ -515,13 +515,13 @@ maqueenPlusV2.i2c_init()
 matrixLidarDistance.initialize(matrixLidarDistance.Addr.ADDR4, matrixLidarDistance.Matrix.MAT)
 radio.set_group(99)
 basic.show_icon(IconNames.HAPPY)</pre></details></div><div class="prog" id="exp5b"><h3>實驗五-B：24 宮格</h3><div class="meta">正式版 1.0・MakeCode Python　<a href="exp5b.html">看實驗 →</a></div><p>網格記憶加上找真正步數，自己在 24 宮格裡找路。</p><ul><li>bad_x、bad_y 是黑名單；visited 記住每格走過幾次</li><li>get_true_distance()：從下一格一圈一圈往外找，算出繞過路障真正要走幾步</li><li>分數 = 走過次數 × 20 + 真正步數，選最低分的方向</li></ul>
-<details><summary>打開完整程式（262 行）</summary><pre class="code"><span class="c"># --- 實驗五-B：終極 AI 全域導航 (V15 A* 進化版) ---</span>
+<details><summary>打開完整程式（262 行）</summary><pre class="code"><span class="c"># --- 實驗五-B：終極 AI 全域導航 (V15 BFS／波前法版) ---</span>
 
 current_speed = 80
 time_one_grid = 960
 time_turn_90 = 1050
 
-<span class="c"># 🌟 A* 終極大腦設定</span>
+<span class="c"># 🌟 BFS／波前法 終極大腦設定</span>
 start_x = 0; start_y = 0     <span class="c"># 起點 (0,0)</span>
 target_x = 3; target_y = 4   <span class="c"># 終點 (3,4)</span>
 final_facing = 0
@@ -548,7 +548,7 @@ command_inbox = <span class="s">&quot;&quot;</span>
             <span class="k">return</span> <span class="k">False</span>
     <span class="k">return</span> <span class="k">True</span>
 
-<span class="c"># 🧠 升級核心：真實路徑長度運算 (A-Star 波前尋路大腦)</span>
+<span class="c"># 🧠 升級核心：真實路徑長度運算 (BFS／波前法尋路大腦)</span>
 <span class="k">def</span> get_true_distance(sx, sy, tx, ty):
     q_x = [sx]
     q_y = [sy]
