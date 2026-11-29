@@ -53,7 +53,7 @@
 <li><b>9/21</b><span>全部整理成「正式版 1.0」：雷達和超音波合成一行傳；五-B 改成算繞過路障的真正步數。這一頁的程式都是這一版。</span></li>
 <li><b>10 月</b><span>老師說真的車不會原地轉。我們開始寫五-B 和六的「流暢弧線版」：提早轉彎、外輪快內輪慢。第一次測試開不到終點，後來改成會場展示的程式才調好（11/25）。</span></li>
 <li><b>11/18</b><span>五-A 每種情況跑 5 趟，發現光學雷達只看中間一格會漏看矮盒子，寫了改良版（看中間 4 格）。這些改良版測完以後，會整理成「正式版 1.1」。</span></li>
-<li><b>11/19</b><span>實驗六改良版（程式19）：只看中間 4 格、不看最下面 3 排（會照到地板），轉彎前一格就先打開旁邊的雷達，停下來的距離從 2.4 公分變成 14 公分左右。</span></li>
+<li><b>11/19</b><span>實驗六改良版（程式19）：只看中間 4 格、不看最下面 3 排（會照到地板），轉彎前一格就先打開旁邊的雷達，平均停車距離左轉從 2.4 公分變成 14.1 公分、右轉從 4.8 公分變成 13.9 公分。</span></li>
 <li><b>11/25</b><span>實驗七用「掃描版」程式，一次把 8 排都讀出來，找出哪幾排看得到石虎。會場展示用程式30：段和段之間不停車、轉彎畫弧線，按鍵切換 6 個情境，改到第 7 版才每次都停在圓圈上。</span></li>
 </ol>
   </div>
@@ -515,13 +515,13 @@ maqueenPlusV2.i2c_init()
 matrixLidarDistance.initialize(matrixLidarDistance.Addr.ADDR4, matrixLidarDistance.Matrix.MAT)
 radio.set_group(99)
 basic.show_icon(IconNames.HAPPY)</pre></details></div><div class="prog" id="exp5b"><h3>實驗五-B：24 宮格</h3><div class="meta">正式版 1.0・MakeCode Python　<a href="exp5b.html">看實驗 →</a></div><p>網格記憶加上找真正步數，自己在 24 宮格裡找路。</p><ul><li>bad_x、bad_y 是黑名單；visited 記住每格走過幾次</li><li>get_true_distance()：從下一格一圈一圈往外找，算出繞過路障真正要走幾步</li><li>分數 = 走過次數 × 20 + 真正步數，選最低分的方向</li></ul>
-<details><summary>打開完整程式（262 行）</summary><pre class="code"><span class="c"># --- 實驗五-B：終極 AI 全域導航 (V15 A* 進化版) ---</span>
+<details><summary>打開完整程式（262 行）</summary><pre class="code"><span class="c"># --- 實驗五-B：終極 AI 全域導航 (V15 BFS／波前法版) ---</span>
 
 current_speed = 80
 time_one_grid = 960
 time_turn_90 = 1050
 
-<span class="c"># 🌟 A* 終極大腦設定</span>
+<span class="c"># 🌟 BFS／波前法 終極大腦設定</span>
 start_x = 0; start_y = 0     <span class="c"># 起點 (0,0)</span>
 target_x = 3; target_y = 4   <span class="c"># 終點 (3,4)</span>
 final_facing = 0
@@ -548,7 +548,7 @@ command_inbox = <span class="s">&quot;&quot;</span>
             <span class="k">return</span> <span class="k">False</span>
     <span class="k">return</span> <span class="k">True</span>
 
-<span class="c"># 🧠 升級核心：真實路徑長度運算 (A-Star 波前尋路大腦)</span>
+<span class="c"># 🧠 升級核心：真實路徑長度運算 (BFS／波前法尋路大腦)</span>
 <span class="k">def</span> get_true_distance(sx, sy, tx, ty):
     q_x = [sx]
     q_y = [sy]
